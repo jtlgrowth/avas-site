@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ayalavirtualassistance.site/terms/">
 <meta property="og:image" content="https://assets.cdn.filesafe.space/hYap0Mi8cSxt1mNhkGTq/media/6a54b5c0524a3ec4c612862b.png">
+<meta name="twitter:card" content="summary_large_image">
 <!-- QUICK SETTINGS
   links and page switches -> const SETTINGS (build.py A_SETTINGS)
   colours, type, radii -> the role tokens in a-kit.css :root
@@ -171,6 +172,13 @@ ul{padding:0;list-style:none}
 .btn svg{width:16px;height:16px}
 @media (max-width:900px){.top__nav{margin-left:14px}.top__nav a:not([href="team.html"]){display:none}.top__calm{display:none}}
 @media (max-width:900px){.top__calm.top__sound{display:inline-flex;padding:7px 9px;margin-right:6px}.top__sound span{display:none}}
+/* phones: the mobile floor (Owner 2026-11-08), every control a 44 px target. The mark only grows its box
+   inside the 64 px bar; the sound button becomes a 44 px circle. The footer half sits under .foot below.
+   Laptop widths are untouched. */
+@media (max-width:900px){
+  .top__mark{min-height:44px}
+  .top__calm.top__sound{min-width:44px;min-height:44px;justify-content:center;padding:0}
+}
 
 /* ---------- hero + rail (ported from v16 shell.css, ground stays white) ---------- */
 .hero{position:relative;min-height:100svh;padding:calc(var(--top-h) + 32px) var(--pad) 72px;
@@ -230,6 +238,13 @@ html.foot-on .jtl-badge{opacity:0;pointer-events:none;visibility:hidden}
   display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font-size:13px;color:var(--muted);background:var(--bg)}
 .foot a:hover{color:var(--espresso)}
 .foot__sp{flex:1}
+/* phones, the mobile floor: a footer link is a 44 px target. Its text stays where it sat (the side padding
+   is cancelled by the margin) and the rows open from 34 px to 44 px. Must stay below the .foot rule: its
+   gap shorthand would reset row-gap. */
+@media (max-width:900px){
+  .foot{row-gap:0}
+  .foot a:not(.jtl-lock){display:inline-flex;align-items:center;min-height:44px;padding:0 9px;margin:0 -9px}
+}
 .jtl-lock{display:inline-flex;align-items:center;gap:10px;color:var(--fg);font-size:13px;
   padding:8px 14px 8px 8px;border-radius:var(--radius-pill);box-shadow:inset 0 0 0 1px var(--border);
   transition:box-shadow .3s,transform .5s var(--ease-out)}
