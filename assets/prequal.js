@@ -10,7 +10,7 @@
    booking page as hidden router answers (prequal, need, tried, hours): with prequal=1 the AVAS router
    opens the calendar at once, so nobody answers twice, and the team sees the answers on the booking.
 
-   Shown once per visitor, after the privacy card is answered. "Look around first" closes it and leaves
+   Shown once per visitor, at the first pause after they scroll (Owner 2026-12-26). "Look around first" closes it and leaves
    a small pill to reopen it. The 8-hour window starts when the result shows, keeps its real end time,
    and rides to the booking form as utm_content, so the call can honour it. OFFER_ENDPOINT empty = the
    start time is kept on this device only (preview); set, the server records it, the earlier of the two
@@ -314,12 +314,32 @@
     build();
     var s = store.get();
     if (s.state) { pill.removeAttribute("hidden"); return; }
-    var waited = 0;
+    // Owner 2026-12-26: the visitor sees the page first. Once the privacy card is answered the pill shows, and the
+    // quiz opens at the first pause after a real scroll by hand; never mid-swipe, where the scroll lock reads as a freeze.
+    var hand = false, touching = false, from = 0, rest = 0;
     var t = setInterval(function () {
-      waited += 400;
-      if (ready() && waited >= 1200) { clearInterval(t); if (!store.get().state) { open(false); } }
-      if (waited > 60000) { clearInterval(t); pill.removeAttribute("hidden"); }
-    }, 400);
+      if (!ready()) { return; }
+      clearInterval(t);
+      from = window.scrollY;
+      pill.removeAttribute("hidden");
+      ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (n) { window.addEventListener(n, byHand, { passive: true }); });
+      window.addEventListener("touchstart", down, { passive: true });
+      ["touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, up, { passive: true }); });
+      window.addEventListener("scroll", moved, { passive: true });
+    }, 200);
+    function byHand() { hand = true; }
+    function down() { touching = true; }
+    function up() { touching = false; moved(); }
+    function moved() {
+      clearTimeout(rest);
+      if (!hand || Math.abs(window.scrollY - from) < 80) { return; }
+      rest = setTimeout(function () {
+        if (touching) { return; }                       // the finger is still down: touchend asks again
+        window.removeEventListener("scroll", moved);
+        window.removeEventListener("touchend", up); window.removeEventListener("touchcancel", up);
+        if (!store.get().state && root.hasAttribute("hidden")) { open(false); }
+      }, 350);
+    }
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
 })();

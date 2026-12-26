@@ -153,7 +153,7 @@ ul{padding:0;list-style:none}
   transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease-out)}
 .top__nav a:hover::after,.top__nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left}
 .top__sp{flex:1}
-.top__calm{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+.top__calm{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:7px 12px}
 .top__calm[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
 .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:var(--radius-pill);
@@ -183,7 +183,8 @@ ul{padding:0;list-style:none}
 .panel{position:relative;width:100vw;height:100%;flex:none;display:flex;flex-direction:column;
   justify-content:center;padding:calc(var(--top-h) + 20px) var(--pad) 84px;overflow:hidden}
 .panel.hero--clone{padding:calc(var(--top-h) + 32px) var(--pad) 72px;min-height:0}
-.rail__ui{position:absolute;left:calc(var(--pad) + 64px);right:var(--pad);bottom:28px;z-index:6;display:flex;
+/* the badge, the "Find your specialist" pill and the chat button own the two corners: the dots start after them, the count ends before them */
+.rail__ui{position:absolute;left:max(calc(var(--pad) + 64px),256px);right:max(var(--pad),104px);bottom:28px;z-index:6;display:flex;
   align-items:center;gap:14px;white-space:nowrap;pointer-events:none}
 .rail__dots{display:flex;gap:0;margin-left:-7px;pointer-events:auto}
 /* 24px hit area around a 9px dot */
@@ -194,7 +195,7 @@ ul{padding:0;list-style:none}
   box-shadow:0 0 0 4px color-mix(in oklab,var(--espresso) 14%,transparent)}
 .rail__bar{flex:1;height:1px;background:var(--border);position:relative}
 .rail__bar i{position:absolute;inset:0 auto 0 0;background:var(--espresso);width:calc(var(--rail-p,0) * 100%)}
-.rail__count{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:var(--radius-sm)}
+.rail__count{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:var(--radius-sm)}
 .wreveal .w{opacity:.14;transition:opacity .5s var(--ease),color .5s}
 .wreveal .w.on{opacity:1}
 .wreveal .w.tl{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.008em}
@@ -211,7 +212,7 @@ html.has-cur input,html.has-cur textarea{cursor:text}
 .cur__ring{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;
   display:grid;place-items:center;transform:scale(.12);opacity:0;
   transition:transform .45s var(--ease-out),opacity .3s,background .3s}
-.cur__label{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+.cur__label{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--white);opacity:0;transition:opacity .25s}
 .cur.is-on .cur__ring{transform:scale(1);opacity:1}
 .cur.is-on .cur__label{opacity:1}
@@ -304,7 +305,7 @@ html[data-motion="calm"] *,html[data-motion="calm"] *::before,html[data-motion="
 /* ---------- CALM in the phone menu (the top switch is hidden under 900 px by the kit) ---------- */
 .top__menu-calm{display:flex;align-items:center;width:100%;min-height:44px;margin-top:6px;padding:11px 12px;border:0;
   border-top:1px solid var(--border);border-radius:0 0 8px 8px;background:none;font:inherit;font-family:var(--font-mono);
-  font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);text-align:left;cursor:pointer}
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);text-align:left;cursor:pointer}
 .top__menu-calm[aria-pressed="true"]{color:var(--espresso)}
 .top__menu-calm:hover{background:var(--surface-2);color:var(--espresso)}
 
@@ -338,6 +339,9 @@ html[data-motion="calm"] .js [data-reveal],html[data-motion="calm"][class] [data
 html[data-motion="calm"] .line-mask>span{transform:none!important}
 html[data-motion="calm"] .lineup .lineup__p{opacity:1!important;transform:none!important}
 
+.if-touch{display:none}
+@media (hover:none){.if-mouse{display:none}.if-touch{display:inline}}
+
 /* ==========================================================================
    AVAS sound (2026-10-01): the Sound button's icons, its label, the credit
    bubble, YouTube's hidden player and the shell that carries the music
@@ -364,7 +368,7 @@ html[data-motion="calm"] .lineup .lineup__p{opacity:1!important;transform:none!i
 /* hover opens the label for a real pointer only: a phone's tap leaves :hover stuck on Sound (it has its 3 s reveal) */
 @media (hover:hover){.snd:hover .snd__tip{opacity:1;visibility:visible;transform:none;transition-delay:0s}}
 .snd.is-asking .snd__tip{opacity:0;visibility:hidden}   /* the player itself is showing under Sound */
-.snd__k{font-family:var(--font-mono,var(--font-m,ui-monospace,monospace));font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B6B6B)}
+.snd__k{font-family:var(--font-mono,var(--font-m,ui-monospace,monospace));font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B6B6B)}
 .snd__t{font-size:15px;font-weight:600;color:var(--fg,#0B0B0B);text-decoration:none}
 .snd__by{font-size:13px;color:var(--accent,#3A241C);font-weight:600;text-decoration:none}
 .snd__t:hover,.snd__by:hover,.snd__t:focus-visible,.snd__by:focus-visible{text-decoration:underline;text-underline-offset:2px}
@@ -384,7 +388,7 @@ html[data-motion="calm"] .lineup .lineup__p{opacity:1!important;transform:none!i
 .snd__mini{position:absolute;top:calc(100% + 12px);right:0;z-index:70;display:flex;flex-direction:column;gap:1px;
   width:max-content;max-width:min(230px,calc(100vw - 32px));padding:7px 13px 8px 32px;border-radius:16px 5px 16px 16px;
   background:var(--bg,#fff);color:var(--fg,#0B0B0B);border:1px solid var(--border,var(--hair,#D2D2D7));
-  box-shadow:0 8px 22px rgba(28,20,16,.10);font-size:11.5px;line-height:1.3;letter-spacing:0;text-transform:none;text-align:left;
+  box-shadow:0 8px 22px rgba(28,20,16,.10);font-size:12px;line-height:1.3;letter-spacing:0;text-transform:none;text-align:left;
   pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.9);transform-origin:calc(100% - 14px) -6px;
   transition:opacity .2s ease,transform .38s cubic-bezier(.2,1.5,.4,1),visibility 0s .38s}
 .snd__mini::before{content:"";position:absolute;top:-6px;right:12px;width:10px;height:10px;background:inherit;
@@ -496,7 +500,7 @@ html.gl-on .a-fallback{display:none}
 .a-lede{font-size:var(--fs-lede);line-height:1.5;color:var(--fg-2);max-width:40ch}
 .a-ctas{display:flex;gap:12px;flex-wrap:wrap}
 .a-cue{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;z-index:4;display:flex;flex-direction:column;
-  align-items:center;gap:8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .a-cue i{width:1px;height:40px;background:var(--border);position:relative;overflow:hidden}
 /* v17: on phones the fixed JTL corner badge sat over CTAs and stats (review 2026-09-30); the footer's
    Powered by JTL Growth lock carries the same link on every page, so the corner badge is desktop only */
@@ -530,14 +534,14 @@ html.gl-on .a-fallback{display:none}
 .a-lap__bar>i{width:10px;height:10px;border-radius:50%;background:var(--lap-edge)}
 .a-lap__title{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:600;margin-right:-40px}
 .a-lap__title svg{height:15px;width:auto;color:var(--espresso)}
-.a-lap__clock{font-size:9.5px;letter-spacing:.12em}
+.a-lap__clock{font-size:12px;letter-spacing:.12em}
 .a-lap__desk{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr)}
 .a-lap__side{display:flex;flex-direction:column;gap:2px;padding:12px 10px;background:var(--lap-side);
   border-right:1px solid var(--border);font-size:13px;color:var(--fg-2);overflow:hidden;
   -webkit-mask-image:linear-gradient(var(--black) 78%,transparent);mask-image:linear-gradient(var(--black) 78%,transparent)}
 .a-lap__side>span{padding:6px 10px;border-radius:8px}
 .a-lap__side>.is-on{background:var(--white);color:var(--fg);font-weight:600;box-shadow:0 1px 2px var(--shadow-soft),inset 0 0 0 1px var(--border)}
-.a-lap__side>.a-lap__lab{padding:12px 10px 4px;font-size:9.5px;letter-spacing:.14em}
+.a-lap__side>.a-lap__lab{padding:12px 10px 4px;font-size:12px;letter-spacing:.14em}
 .a-lap__side>.a-lap__emp{display:flex;align-items:center;gap:8px;padding:4px 10px}
 .a-lap__emp img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:var(--surface-2)}
 .a-lap .ask{padding:14px 16px 16px;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;min-height:0}
@@ -584,8 +588,9 @@ html.gl-on .a-fallback{display:none}
   background:var(--surface-2);box-shadow:var(--card-shadow);overflow:hidden}
 .a-kate__fig img{position:absolute;inset:auto 0 0 0;margin:auto;height:94%;width:auto;left:50%;transform:translateX(-50%);transition:opacity .45s var(--ease)}
 .a-kate__point{opacity:0}
-.a-kate__fig:hover .a-kate__point{opacity:1}
-.a-kate__fig:hover .a-kate__stay{opacity:0}
+@media (hover:hover){.a-kate__fig:hover .a-kate__point{opacity:1}.a-kate__fig:hover .a-kate__stay{opacity:0}}
+.a-kate__fig.is-point .a-kate__point{opacity:1}
+.a-kate__fig.is-point .a-kate__stay{opacity:0}   /* phones: a tap (a-script.js) */
 .a-kate__fig figcaption{position:absolute;left:18px;top:18px}
 .a-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .a-chips li{font-size:13px;padding:8px 14px;border-radius:var(--radius-pill);box-shadow:inset 0 0 0 1px var(--border)}
@@ -602,7 +607,7 @@ html.gl-on .a-fallback{display:none}
 .a-stat>span{display:block;margin-top:10px;font-size:14px;color:var(--fg-2)}
 .a-quote{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
 .a-quote p{font-family:var(--font-serif);font-style:italic;font-size:clamp(22px,2.2vw,34px);line-height:1.2;max-width:34ch}
-.a-quote cite{display:block;font-style:normal;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.a-quote cite{display:block;font-style:normal;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 
 /* ---------- pricing ---------- */
 .a-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(20px,4vh,44px)}
@@ -617,7 +622,7 @@ html.gl-on .a-fallback{display:none}
 .a-tier--hot ul,.a-tier--hot .a-tier__price small,.a-tier--hot .a-tier__q{color:color-mix(in oklab,var(--white) 72%,transparent)}
 .a-tier--hot li::before{background:var(--white)}
 .a-tier--hot .a-tier__q{border-top-color:color-mix(in oklab,var(--white) 18%,transparent)}
-.a-tier__slot{align-self:flex-start;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+.a-tier__slot{align-self:flex-start;font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
   background:var(--espresso);color:var(--white);padding:5px 10px;border-radius:var(--radius-pill)}
 .a-note{margin-top:22px;font-size:15px;color:var(--fg-2)}
 .a-note b{color:var(--espresso)}
@@ -670,13 +675,13 @@ html[data-panel="p-book"] .rail__ui{opacity:0;pointer-events:none}
 .a-hsteps{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(20px,4vh,36px) 0 0;padding:0;list-style:none;position:relative;z-index:4}
 .a-hsteps li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-pill);
   box-shadow:inset 0 0 0 1px var(--border);background:var(--white);font-size:14px;color:var(--fg-2)}
-.a-hsteps b{font:400 11px/1 var(--font-mono);letter-spacing:.12em;color:var(--espresso)}
+.a-hsteps b{font:400 12px/1 var(--font-mono);letter-spacing:.12em;color:var(--espresso)}
 .a-step__n{margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:clamp(84px,11vw,180px);line-height:.8;
   letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--espresso)}
 .a-step .a-lede{margin-top:18px;max-width:44ch}
 .a-step__list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;max-width:46ch}
 .a-step__list li{display:grid;grid-template-columns:76px 1fr;gap:12px;font-size:15px;line-height:1.45;color:var(--fg-2)}
-.a-step__list b{font:400 10.5px/2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--espresso)}
+.a-step__list b{font:400 12px/2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--espresso)}
 .a-step__fig{margin:0;display:grid;place-items:center}
 .a-card{width:min(100%,440px);background:var(--white);border-radius:var(--radius-lg);padding:24px;
   box-shadow:inset 0 0 0 1px var(--border),var(--card-shadow);transition:transform .6s var(--ease-out)}
@@ -713,24 +718,24 @@ html[data-panel="p-book"] .rail__ui{opacity:0;pointer-events:none}
 .a-demo__row{display:flex;gap:8px;padding:5px;border-radius:var(--radius-pill);box-shadow:inset 0 0 0 1.5px var(--fg);background:var(--white)}
 .a-demo__row input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;padding:0 14px;color:var(--fg)}
 .a-demo__row:focus-within{box-shadow:inset 0 0 0 2px var(--espresso)}
-.a-demo__note{margin:0;font-size:10px}
-.a-lap__url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:10.5px;letter-spacing:.02em;text-transform:none;
+.a-demo__note{margin:0;font-size:12px}
+.a-lap__url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:12px;letter-spacing:.02em;text-transform:none;
   padding:5px 12px;border-radius:8px;background:var(--white);box-shadow:inset 0 0 0 1px var(--border);margin-left:8px}
 .a-lap__url b{color:var(--espresso);font-weight:700}
 .a-onb{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
 .a-onb__hi{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(17px,1.6vw,24px);letter-spacing:-.03em;line-height:1.1}
 .a-onb__hi b{color:var(--espresso)}
 .a-onb__sub{margin:0;font-size:12.5px;color:var(--fg-2);line-height:1.45}
-.a-onb__lab{margin:2px 0 -4px;font-size:9.5px}
+.a-onb__lab{margin:2px 0 -4px;font-size:12px}
 .a-onb__build{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px}
-.a-onb__build small{margin-left:auto;font:400 9.5px/1 var(--font-mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.a-onb__build small{margin-left:auto;font:400 12px/1 var(--font-mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 .a-onb__build li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
 .a-onb__build li::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--border)}
 .a-onb__build li[data-auto]{opacity:.3;transform:translateY(6px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
 .a-onb__build li.is-done{opacity:1;transform:none;color:var(--fg)}
 .a-onb__build li.is-done::before{background:var(--espresso);box-shadow:none}
 .a-onb__q{margin:auto 0 0;padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:13px;display:grid;gap:4px}
-.a-onb__q .mono{font-size:9.5px}
+.a-onb__q .mono{font-size:12px}
 .a-lap .a-lap__side>span:not(.a-lap__lab){font-size:12px;padding:5px 10px}
 
 /* step 04: the run, a line drawn down the timeline */
@@ -752,19 +757,19 @@ html[data-panel="p-book"] .rail__ui{opacity:0;pointer-events:none}
 .a-mob__screen{height:100%;border-radius:37px;background:var(--white);box-shadow:0 0 0 1px var(--lap-bezel);padding:14px 16px 16px;
   display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .a-mob__isle{align-self:center;width:84px;height:24px;border-radius:14px;background:var(--black);flex:none}
-.a-mob__url{align-self:center;font-size:9.5px;letter-spacing:.02em;text-transform:none;padding:4px 10px;border-radius:8px;background:var(--surface-2);
+.a-mob__url{align-self:center;font-size:12px;letter-spacing:.02em;text-transform:none;padding:4px 10px;border-radius:8px;background:var(--surface-2);
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .a-mob__url b{color:var(--espresso)}
 .a-mob__hi{margin:4px 0 2px;font-family:var(--font-display);font-weight:700;font-size:21px;line-height:1.1;letter-spacing:-.03em}
 .a-mob__hi b{color:var(--espresso)}
 .a-mob__card{border-radius:16px;padding:11px 13px;box-shadow:inset 0 0 0 1px var(--border);display:grid;gap:2px}
-.a-mob__card .mono{font-size:9px}
+.a-mob__card .mono{font-size:12px}
 .a-mob__card b{font-size:20px;letter-spacing:-.02em}
-.a-mob__card small{font-size:11.5px;color:var(--muted)}
+.a-mob__card small{font-size:12px;color:var(--muted)}
 .a-mob__bar{display:block;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:4px}
 .a-mob__bar i{display:block;height:100%;width:62%;background:var(--espresso);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease-out) .3s}
 .panel.was-on .a-mob__bar i{transform:none}
-.a-mob__upd{margin-top:auto;align-self:center;font-size:9px}
+.a-mob__upd{margin-top:auto;align-self:center;font-size:12px}
 
 /* ---------- stacked layout: phones and reduced motion ---------- */
 @media (max-width:900px),(prefers-reduced-motion:reduce){
@@ -784,7 +789,7 @@ html[data-panel="p-book"] .rail__ui{opacity:0;pointer-events:none}
   .lineup{flex-wrap:wrap;justify-content:center;row-gap:10px}
   .lineup__p,.a-crew .lineup__p{flex-basis:30%;margin-left:0}
   .lineup__tag{position:static;display:block;white-space:normal;text-align:center;margin-top:8px;line-height:1.3;transform:none!important;
-    background:none;color:var(--muted);padding:0;font-size:11px}
+    background:none;color:var(--muted);padding:0;font-size:12px}
   .lineup__tag b{display:block;color:var(--fg);font-size:14px}
   .a-crew__head{flex-direction:column;align-items:flex-start;margin-bottom:24px}
   .a-kate__fig{width:100%}
@@ -792,8 +797,8 @@ html[data-panel="p-book"] .rail__ui{opacity:0;pointer-events:none}
   .a-book>.foot{margin:28px 0 0;padding:28px 0 0;border-top:1px solid var(--border)}
   .a-tm{min-height:100svh;padding:0 var(--pad) 40px;display:flex;flex-direction:column;justify-content:flex-end}
   .a-tm__name{top:18%}
-  .a-tm__fig{position:relative;left:auto;height:auto;width:100%;transform:none;opacity:1}
-  .a-tm__info{position:relative;left:auto;bottom:auto;max-width:none;margin-top:-10px}
+  .a-tm__fig,.a-tm.was-on .a-tm__fig{position:relative;left:auto;height:auto;width:100%;transform:none;opacity:1}   /* .was-on too: without it every photo slid half off the screen */
+  .a-tm__info{position:relative;left:auto;bottom:auto;max-width:none;margin-top:18px}
   .a-tm__next{display:none}
   .a-step{padding-top:56px;padding-bottom:56px}
   .a-step__fig,.a-mob-wrap{padding-top:28px}
@@ -1145,10 +1150,12 @@ html[data-motion="calm"] #consent,html[data-motion="calm"] #consent .consent__ca
    Speed: three.js is a tree-shaken bundle (/assets/home-three.js, 143 KB
    gzipped instead of 412 KB) and is not fetched with the page at all. A still
    render of the same A (/assets/home-a-still.webp) stands in each stage, so
-   first paint needs no WebGL; the engine loads on the first scroll, pointer,
-   touch or key, the first moment the A could move. A visitor who never moves
-   never pays for it (the still is the same A at the same pose). Reduced motion
-   never loads it. The glass starts in the still's own pose and only then
+   first paint needs no WebGL. Reduced motion never loads the engine.
+   When it is built (2026-12-24): building the A takes 80 ms on a warm M4 and
+   over 500 ms on a first visit, and it used to start on the first scroll, so the
+   first scroll froze. Now it is built in steps, each one only while the page is
+   at rest (rested()): on a laptop right after the intro, on a phone in the first
+   pause after a touch. A scroll that starts early just keeps the still. The glass starts in the still's own pose and only then
    turns toward where the scroll has got to, so the handover never pops or
    doubles. Context loss hands back to the still. */
 const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1170,9 +1177,31 @@ function arm() {
     import('/assets/home-three.js').then(start).catch(() => {});
   };
   EV.forEach(t => addEventListener(t, go, { capture: true, passive: true }));
+  /* laptops: ready before the first scroll, once the page has loaded and the intro has lifted */
+  const saver = navigator.connection && navigator.connection.saveData;
+  if (!matchMedia('(min-width: 901px)').matches || saver) return;
+  const soon = () => setTimeout(go, 900);            // the headline is still rising for the first moment
+  const lifted = () => { const b = document.getElementById('boot'); if (!b || b.classList.contains('off')) soon(); else document.addEventListener('avas:boot-done', soon, { once: true }); };
+  if (document.readyState === 'complete') lifted(); else addEventListener('load', lifted, { once: true });
 }
 
-function start(THREE) {
+/* resolves once nothing has scrolled for a third of a second and the browser is idle */
+let moved = -1e4;
+addEventListener('scroll', () => { moved = performance.now(); }, { capture: true, passive: true });
+function rested() {
+  return new Promise(res => {
+    const look = () => {
+      const still = performance.now() - moved;
+      if (still < 340) { setTimeout(look, 350 - still); return; }
+      const done = () => (performance.now() - moved < 340 ? look() : res());
+      if (window.requestIdleCallback) requestIdleCallback(done, { timeout: 500 }); else setTimeout(done, 40);
+    };
+    look();
+  });
+}
+
+async function start(THREE) {
+  await rested();
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -1182,10 +1211,12 @@ function start(THREE) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
 
+  await rested();
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.03).texture;
 
+  await rested();
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 40);
   /* the trace is pixel-stepped; resample evenly and ease it so the walls shade smooth */
   const resample = (pts, n) => {
@@ -1229,6 +1260,11 @@ function start(THREE) {
   const key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(2, 3, 4);
   scene.add(key);
+
+  /* the shaders compile off to the side; asking for them in the first frame is what froze it */
+  await rested();
+  if (renderer.compileAsync) await renderer.compileAsync(scene, cam).catch(() => {});
+  await rested();
 
   /* the A stands 76% of the canvas height, centred on the stage's --a-x */
   let baseX = 0, vh = 1 / 0.76;
@@ -1351,8 +1387,8 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
      AV.scramble(el)       text scramble to the element's own words
      AV.pointer            live pointer {x, y, nx, ny} (nx/ny in -1..1)
 
-   The rail is the v16 engine (apps/avas-site/v16/parts/rail.js) unchanged in
-   movement: the page goes down, then the track carries content sideways. The
+   The rail is the v16 engine (apps/avas-site/v16/parts/rail.js): the page goes
+   down, then the track carries content sideways, one to one with the scroll. The
    ground stays white, so the v16 background morph is gone.
    ========================================================================== */
 (() => {
@@ -1499,8 +1535,8 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
     }
 
     function frame() {
-      cur += (target - cur) * 0.12;
-      if (Math.abs(target - cur) < 0.0004) cur = target;
+      raf = null;
+      cur = target;   // the track sits where the hand put it: no easing, no lag (Owner 2026-12-24, "msyadong malaks ung resistance")
       const m = mapU(cur * U);
       m.p = cur;
       track.style.transform = 'translate3d(' + (-m.xu * vw()) + 'px,0,0)';
@@ -1509,18 +1545,14 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
       setUI(Math.round(m.xu));
       AV.frameFns.forEach(fn => fn(m));
       window.__avRail = { p: cur, xu: m.xu, scrub: m.scrub, n: N };
-      if (cur === target) {
-        if (NAV < N && target >= 1 - 1e-4) {
-          /* fully arrived on the hero clone: jump to the real hero above the rail */
-          scrollTo({ top: 0, behavior: 'auto' });
-          cur = target = 0;
-          track.style.transform = 'translate3d(0,0,0)';
-          const z = mapU(0); z.p = 0;
-          fx(z); setUI(0); AV.frameFns.forEach(fn => fn(z));
-        }
-        raf = null; return;
+      if (NAV < N && target >= 1 - 1e-4) {
+        /* fully arrived on the hero clone: jump to the real hero above the rail */
+        scrollTo({ top: 0, behavior: 'auto' });
+        cur = target = 0;
+        track.style.transform = 'translate3d(0,0,0)';
+        const z = mapU(0); z.p = 0;
+        fx(z); setUI(0); AV.frameFns.forEach(fn => fn(z));
       }
-      raf = requestAnimationFrame(frame);
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
     const onScroll = () => { if (flat()) return; target = progress(); kick(); };
@@ -1577,7 +1609,7 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
     });
 
     addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', () => { target = progress(); cur = target; idx = -1; kick(); });
+    addEventListener('resize', () => { if (flat()) return; target = progress(); cur = target; idx = -1; kick(); });
     const relayout = () => {
       if (flat()) track.style.transform = '';
       else { target = progress(); cur = target; idx = -1; kick(); }
@@ -1612,6 +1644,8 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
     const pd = c.children[0], pr = c.children[1], label = c.querySelector('.cur__label');
     const dflt = H.dataset.curDefault || '';
     let rx = innerWidth / 2, ry = innerHeight / 2, craf = 0;
+    c.style.opacity = '0';   // no dot in the corner before the mouse has moved
+    addEventListener('pointermove', () => { c.style.opacity = ''; }, { once: true, passive: true });
     if (dflt) { c.classList.add('is-on'); label.textContent = dflt; }
     const step = () => {
       craf = 0;
@@ -1727,7 +1761,7 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
   if ('IntersectionObserver' in window && !RMQ.matches) {
     const rio = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { show(e.target); rio.unobserve(e.target); }
-    }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    }), { threshold: 0, rootMargin: '0px 0px 4% 0px' });   // starts as the block arrives; it used to wait until a fifth of it showed, so a quick scroll met empty cards
     revealEls.forEach(el => rio.observe(el));
   } else revealEls.forEach(show);
 
@@ -2315,7 +2349,7 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
     /* sideways rail: the field drifts with the travel */
     AV.onFrame(m => { if (quiet()) return; ox = m.xu * W; oy = Math.min(scrollY, railTop()); draw(); });
     addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', size);
+    addEventListener('resize', () => { if (innerWidth !== W || innerHeight > Hh) size(); });   // a phone's address bar folding back changes nothing here
     D.addEventListener('av:calm', () => { if (quiet()) { ox = 0; oy = 0; } else oy = Math.min(scrollY, railTop()); draw(); });
     size();
     if (!quiet()) onScroll();
@@ -2410,6 +2444,10 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
       D.dispatchEvent(new Event('av:a'));
     });
   }
+
+  /* ---- Kate points when she is tapped (a mouse gets it on hover) ---- */
+  const kf = D.querySelector('.a-kate__fig');
+  if (kf && matchMedia('(hover: none)').matches) kf.addEventListener('click', () => kf.classList.toggle('is-point'));
 
   /* ---- the CSS fallback A still turns with the cursor ---- */
   const fb = D.querySelector('#stage-hero .a-fallback');
@@ -2638,7 +2676,9 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
   const kick = () => { if (!queued) queued = requestAnimationFrame(frame); };
   const relayout = () => { measure(); if (still()) settle(); else kick(); };
   addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', relayout);
+  /* a phone folds its address bar away in the middle of a scroll and calls that a resize; measuring
+     again there moved the whole page under the thumb, so only a new width (or a real new height) counts */
+  addEventListener('resize', () => { if (H.clientWidth === vw && NARROW.matches && Math.abs(innerHeight - vh) < 160) return; relayout(); });
   addEventListener('load', relayout);
   [RMQ, NARROW].forEach(mq => mq.addEventListener('change', relayout));
   D.addEventListener('av:calm', () => requestAnimationFrame(relayout));

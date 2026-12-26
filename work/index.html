@@ -159,7 +159,7 @@ ul{padding:0;list-style:none}
   transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease-out)}
 .top__nav a:hover::after,.top__nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left}
 .top__sp{flex:1}
-.top__calm{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+.top__calm{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:7px 12px}
 .top__calm[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
 .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:var(--radius-pill);
@@ -189,7 +189,8 @@ ul{padding:0;list-style:none}
 .panel{position:relative;width:100vw;height:100%;flex:none;display:flex;flex-direction:column;
   justify-content:center;padding:calc(var(--top-h) + 20px) var(--pad) 84px;overflow:hidden}
 .panel.hero--clone{padding:calc(var(--top-h) + 32px) var(--pad) 72px;min-height:0}
-.rail__ui{position:absolute;left:calc(var(--pad) + 64px);right:var(--pad);bottom:28px;z-index:6;display:flex;
+/* the badge, the "Find your specialist" pill and the chat button own the two corners: the dots start after them, the count ends before them */
+.rail__ui{position:absolute;left:max(calc(var(--pad) + 64px),256px);right:max(var(--pad),104px);bottom:28px;z-index:6;display:flex;
   align-items:center;gap:14px;white-space:nowrap;pointer-events:none}
 .rail__dots{display:flex;gap:0;margin-left:-7px;pointer-events:auto}
 /* 24px hit area around a 9px dot */
@@ -200,7 +201,7 @@ ul{padding:0;list-style:none}
   box-shadow:0 0 0 4px color-mix(in oklab,var(--espresso) 14%,transparent)}
 .rail__bar{flex:1;height:1px;background:var(--border);position:relative}
 .rail__bar i{position:absolute;inset:0 auto 0 0;background:var(--espresso);width:calc(var(--rail-p,0) * 100%)}
-.rail__count{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:var(--radius-sm)}
+.rail__count{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:var(--radius-sm)}
 .wreveal .w{opacity:.14;transition:opacity .5s var(--ease),color .5s}
 .wreveal .w.on{opacity:1}
 .wreveal .w.tl{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.008em}
@@ -217,7 +218,7 @@ html.has-cur input,html.has-cur textarea{cursor:text}
 .cur__ring{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;
   display:grid;place-items:center;transform:scale(.12);opacity:0;
   transition:transform .45s var(--ease-out),opacity .3s,background .3s}
-.cur__label{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+.cur__label{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--white);opacity:0;transition:opacity .25s}
 .cur.is-on .cur__ring{transform:scale(1);opacity:1}
 .cur.is-on .cur__label{opacity:1}
@@ -310,7 +311,7 @@ html[data-motion="calm"] *,html[data-motion="calm"] *::before,html[data-motion="
 /* ---------- CALM in the phone menu (the top switch is hidden under 900 px by the kit) ---------- */
 .top__menu-calm{display:flex;align-items:center;width:100%;min-height:44px;margin-top:6px;padding:11px 12px;border:0;
   border-top:1px solid var(--border);border-radius:0 0 8px 8px;background:none;font:inherit;font-family:var(--font-mono);
-  font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);text-align:left;cursor:pointer}
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);text-align:left;cursor:pointer}
 .top__menu-calm[aria-pressed="true"]{color:var(--espresso)}
 .top__menu-calm:hover{background:var(--surface-2);color:var(--espresso)}
 
@@ -344,6 +345,9 @@ html[data-motion="calm"] .js [data-reveal],html[data-motion="calm"][class] [data
 html[data-motion="calm"] .line-mask>span{transform:none!important}
 html[data-motion="calm"] .lineup .lineup__p{opacity:1!important;transform:none!important}
 
+.if-touch{display:none}
+@media (hover:none){.if-mouse{display:none}.if-touch{display:inline}}
+
 /* ==========================================================================
    AVAS sound (2026-10-01): the Sound button's icons, its label, the credit
    bubble, YouTube's hidden player and the shell that carries the music
@@ -370,7 +374,7 @@ html[data-motion="calm"] .lineup .lineup__p{opacity:1!important;transform:none!i
 /* hover opens the label for a real pointer only: a phone's tap leaves :hover stuck on Sound (it has its 3 s reveal) */
 @media (hover:hover){.snd:hover .snd__tip{opacity:1;visibility:visible;transform:none;transition-delay:0s}}
 .snd.is-asking .snd__tip{opacity:0;visibility:hidden}   /* the player itself is showing under Sound */
-.snd__k{font-family:var(--font-mono,var(--font-m,ui-monospace,monospace));font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B6B6B)}
+.snd__k{font-family:var(--font-mono,var(--font-m,ui-monospace,monospace));font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B6B6B)}
 .snd__t{font-size:15px;font-weight:600;color:var(--fg,#0B0B0B);text-decoration:none}
 .snd__by{font-size:13px;color:var(--accent,#3A241C);font-weight:600;text-decoration:none}
 .snd__t:hover,.snd__by:hover,.snd__t:focus-visible,.snd__by:focus-visible{text-decoration:underline;text-underline-offset:2px}
@@ -390,7 +394,7 @@ html[data-motion="calm"] .lineup .lineup__p{opacity:1!important;transform:none!i
 .snd__mini{position:absolute;top:calc(100% + 12px);right:0;z-index:70;display:flex;flex-direction:column;gap:1px;
   width:max-content;max-width:min(230px,calc(100vw - 32px));padding:7px 13px 8px 32px;border-radius:16px 5px 16px 16px;
   background:var(--bg,#fff);color:var(--fg,#0B0B0B);border:1px solid var(--border,var(--hair,#D2D2D7));
-  box-shadow:0 8px 22px rgba(28,20,16,.10);font-size:11.5px;line-height:1.3;letter-spacing:0;text-transform:none;text-align:left;
+  box-shadow:0 8px 22px rgba(28,20,16,.10);font-size:12px;line-height:1.3;letter-spacing:0;text-transform:none;text-align:left;
   pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.9);transform-origin:calc(100% - 14px) -6px;
   transition:opacity .2s ease,transform .38s cubic-bezier(.2,1.5,.4,1),visibility 0s .38s}
 .snd__mini::before{content:"";position:absolute;top:-6px;right:12px;width:10px;height:10px;background:inherit;
@@ -565,8 +569,8 @@ main{position:relative;z-index:1}
 .a-turn.is-live img{opacity:0}
 .ih__shadow{position:absolute;left:10%;right:10%;bottom:-3%;height:5%;border-radius:50%;
   background:radial-gradient(closest-side,color-mix(in oklab,var(--espresso) 26%,transparent),transparent);filter:blur(6px)}
-.ih__cue{position:absolute;left:var(--pad);bottom:26px;display:flex;align-items:center;gap:12px;
-  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.ih__cue{position:absolute;left:max(var(--pad),256px);bottom:26px;display:flex;align-items:center;gap:12px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .ih__cue i{display:block;width:44px;height:1px;background:var(--border);position:relative;overflow:hidden}
 .ih__cue i::after{content:"";position:absolute;inset:0;background:var(--espresso);transform-origin:left;transform:scaleX(.3)}
 .fx .ih__cue i::after{transform:scaleX(calc(.3 + var(--p,0) * 2.4))}
@@ -648,7 +652,7 @@ main{position:relative;z-index:1}
 .ww__count{display:flex;align-items:flex-end;gap:14px;text-align:right}
 .ww__count b{font-family:var(--font-display);font-weight:700;font-variation-settings:"wdth" 112;font-size:clamp(64px,8vw,132px);
   line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--espresso)}
-.ww__count>span{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+.ww__count>span{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   max-width:15ch;text-align:left;line-height:1.5}
 .ww__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(10px,1.3vw,18px);max-width:1320px;width:100%;margin:0 auto}
 .ww__t{--q:1;position:relative;aspect-ratio:1;border-radius:22px;background:var(--white);
@@ -693,7 +697,7 @@ main{position:relative;z-index:1}
   box-shadow:inset 0 0 0 1px var(--border),0 50px 90px -50px var(--shadow);transform-origin:50% 0}
 .wf::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--white);pointer-events:none;opacity:0}
 .wf__tab{display:flex;justify-content:space-between;gap:16px;padding:16px clamp(20px,3vw,40px);border-bottom:1px solid var(--border);
-  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .wf__tab span:first-child{color:var(--espresso);font-weight:700}
 .wf__body{display:grid;grid-template-columns:minmax(150px,.62fr) minmax(0,1.15fr) minmax(0,1.3fr);gap:clamp(20px,3vw,48px);
   padding:clamp(22px,3.4vw,48px)}
@@ -704,12 +708,12 @@ main{position:relative;z-index:1}
 .wf__desc{margin-top:14px;color:var(--fg-2);font-size:16px;line-height:1.5;max-width:42ch}
 .wf__index{margin:22px 0 0;display:grid;gap:0;border-top:1px solid var(--border)}
 .wf__index div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
-.wf__index dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.wf__index dt{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 .wf__index dd{margin:0;font-size:14.5px;line-height:1.45;color:var(--fg)}
-.wf__h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--espresso);margin:0 0 12px}
+.wf__h{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--espresso);margin:0 0 12px}
 .wf__stats{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wf__stats li{position:relative;padding:14px 16px 16px;border-radius:18px;background:var(--surface-2)}
-.wf__k{position:absolute;right:14px;top:12px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.wf__k{position:absolute;right:14px;top:12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--muted)}
 .wf__stats b{display:block;font-family:var(--font-display);font-weight:700;font-variation-settings:"wdth" 108;letter-spacing:-.04em;
   font-size:clamp(24px,2.3vw,38px);line-height:1;color:var(--espresso);margin:6px 0 8px;font-variant-numeric:tabular-nums}
 .wf__stats span:last-child{display:block;font-size:13px;line-height:1.35;color:var(--fg-2)}
@@ -739,10 +743,10 @@ main{position:relative;z-index:1}
 .wp .bm--mono small{display:none}
 .wp__name{font-family:var(--font-display);font-weight:700;font-variation-settings:"wdth" 106;letter-spacing:-.035em;font-size:22px;line-height:1.05}
 .wp__meta{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.4}
-.wp__h{margin:12px 0 4px;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--espresso)}
+.wp__h{margin:12px 0 4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--espresso)}
 .wp__run{list-style:none;padding:0;margin:0;font-size:14.5px;line-height:1.45}
 .wp__aud{margin-top:12px;font-size:13.5px;color:var(--fg-2);line-height:1.4}
-.wp__aud span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.wp__aud span{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .wp__also{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .wp__also .wp__h{margin:0 8px 0 0}
 .wp__chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
@@ -769,7 +773,7 @@ html[data-motion="calm"] .wp[data-reveal]{clip-path:none!important;transform:non
 .wsum__head{margin-bottom:clamp(36px,6vh,64px)}
 .wsum__steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(72px,12vh,128px)}
 .wst{display:grid;gap:clamp(14px,2.2vh,24px);align-content:start;--v:1}
-.wst__k{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--espresso)}
+.wst__k{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--espresso)}
 .wst__top{display:flex;align-items:flex-end;gap:clamp(14px,2.2vw,40px)}
 .wst__n{font-family:var(--font-display);font-weight:700;font-variation-settings:"wdth" 112;letter-spacing:-.07em;
   font-size:clamp(112px,min(21vw,29svh),340px);line-height:.76;font-variant-numeric:tabular-nums;color:var(--fg);
@@ -812,7 +816,7 @@ html[data-motion="calm"] .wp[data-reveal]{clip-path:none!important;transform:non
 .wmap__labels .is-l{margin-left:-14px}
 .wmap__labels .is-r{margin-left:14px}
 .wmap__labels b{font-family:var(--font-mono);color:var(--espresso);margin-right:4px}
-.wmap__labels small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.wmap__labels small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 
 /* step 3: the shared channels as full-width strips */
 .wsb{list-style:none;padding:0;margin:0;display:grid;gap:clamp(8px,1.2vh,12px)}
@@ -885,7 +889,7 @@ html[data-motion="calm"] .wp[data-reveal]{clip-path:none!important;transform:non
   .wsb__l{padding:0 12px}
   .wsr{gap:6px}
   .wsr li{font-size:12.5px;padding:6px 10px}
-  .wmap__labels li{font-size:11px;padding:3px 8px;top:calc(var(--y) + 8px)}
+  .wmap__labels li{font-size:12px;padding:3px 8px;top:calc(var(--y) + 8px)}
   .wmap__labels .is-l{margin-left:-8px}
   .wmap__labels .is-r{margin-left:8px}
   .wmap__labels small{display:none}
@@ -1122,8 +1126,8 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
      AV.scramble(el)       text scramble to the element's own words
      AV.pointer            live pointer {x, y, nx, ny} (nx/ny in -1..1)
 
-   The rail is the v16 engine (apps/avas-site/v16/parts/rail.js) unchanged in
-   movement: the page goes down, then the track carries content sideways. The
+   The rail is the v16 engine (apps/avas-site/v16/parts/rail.js): the page goes
+   down, then the track carries content sideways, one to one with the scroll. The
    ground stays white, so the v16 background morph is gone.
    ========================================================================== */
 (() => {
@@ -1270,8 +1274,8 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
     }
 
     function frame() {
-      cur += (target - cur) * 0.12;
-      if (Math.abs(target - cur) < 0.0004) cur = target;
+      raf = null;
+      cur = target;   // the track sits where the hand put it: no easing, no lag (Owner 2026-12-24, "msyadong malaks ung resistance")
       const m = mapU(cur * U);
       m.p = cur;
       track.style.transform = 'translate3d(' + (-m.xu * vw()) + 'px,0,0)';
@@ -1280,18 +1284,14 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
       setUI(Math.round(m.xu));
       AV.frameFns.forEach(fn => fn(m));
       window.__avRail = { p: cur, xu: m.xu, scrub: m.scrub, n: N };
-      if (cur === target) {
-        if (NAV < N && target >= 1 - 1e-4) {
-          /* fully arrived on the hero clone: jump to the real hero above the rail */
-          scrollTo({ top: 0, behavior: 'auto' });
-          cur = target = 0;
-          track.style.transform = 'translate3d(0,0,0)';
-          const z = mapU(0); z.p = 0;
-          fx(z); setUI(0); AV.frameFns.forEach(fn => fn(z));
-        }
-        raf = null; return;
+      if (NAV < N && target >= 1 - 1e-4) {
+        /* fully arrived on the hero clone: jump to the real hero above the rail */
+        scrollTo({ top: 0, behavior: 'auto' });
+        cur = target = 0;
+        track.style.transform = 'translate3d(0,0,0)';
+        const z = mapU(0); z.p = 0;
+        fx(z); setUI(0); AV.frameFns.forEach(fn => fn(z));
       }
-      raf = requestAnimationFrame(frame);
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
     const onScroll = () => { if (flat()) return; target = progress(); kick(); };
@@ -1348,7 +1348,7 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
     });
 
     addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', () => { target = progress(); cur = target; idx = -1; kick(); });
+    addEventListener('resize', () => { if (flat()) return; target = progress(); cur = target; idx = -1; kick(); });
     const relayout = () => {
       if (flat()) track.style.transform = '';
       else { target = progress(); cur = target; idx = -1; kick(); }
@@ -1383,6 +1383,8 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
     const pd = c.children[0], pr = c.children[1], label = c.querySelector('.cur__label');
     const dflt = H.dataset.curDefault || '';
     let rx = innerWidth / 2, ry = innerHeight / 2, craf = 0;
+    c.style.opacity = '0';   // no dot in the corner before the mouse has moved
+    addEventListener('pointermove', () => { c.style.opacity = ''; }, { once: true, passive: true });
     if (dflt) { c.classList.add('is-on'); label.textContent = dflt; }
     const step = () => {
       craf = 0;
@@ -1498,7 +1500,7 @@ document.querySelectorAll('[data-set-href]').forEach(a => { const v = SETTINGS[a
   if ('IntersectionObserver' in window && !RMQ.matches) {
     const rio = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { show(e.target); rio.unobserve(e.target); }
-    }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    }), { threshold: 0, rootMargin: '0px 0px 4% 0px' });   // starts as the block arrives; it used to wait until a fifth of it showed, so a quick scroll met empty cards
     revealEls.forEach(el => rio.observe(el));
   } else revealEls.forEach(show);
 

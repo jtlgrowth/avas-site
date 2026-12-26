@@ -177,7 +177,7 @@ button{font:inherit;color:inherit}
 .rail__bar{flex:1;height:1px;background:var(--hair);position:relative}
 .rail__bar i{position:absolute;inset:0 auto 0 0;background:var(--espresso);
   width:calc(var(--rail-p,0) * 100%);transform-origin:left}
-.rail__count{font-family:var(--font-m);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.rail__count{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;color:var(--muted)}
 
 /* word reveal, driven by horizontal progress */
 .wreveal .w{opacity:.16;transition:opacity .5s var(--rail-ease),color .5s}
@@ -209,7 +209,7 @@ button{font:inherit;color:inherit}
   transition:box-shadow .3s}
 .jtl-lock svg{width:24px;height:24px;padding:5px;border-radius:50%;background:var(--ink);color:var(--panel);flex:none}
 .jtl-lock b{font-weight:700}
-.jtl-lock small{color:var(--muted);font-size:11px}
+.jtl-lock small{color:var(--muted);font-size:12px}
 .jtl-lock:hover{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 @media (max-width:900px){.jtl-lock small{display:none}}
 
@@ -311,7 +311,7 @@ html[data-panel="p-proof"] .top__menu summary{color:rgba(245,245,247,.8);border-
 /* hover opens the label for a real pointer only: a phone's tap leaves :hover stuck on Sound (it has its 3 s reveal) */
 @media (hover:hover){.snd:hover .snd__tip{opacity:1;visibility:visible;transform:none;transition-delay:0s}}
 .snd.is-asking .snd__tip{opacity:0;visibility:hidden}   /* the player itself is showing under Sound */
-.snd__k{font-family:var(--font-mono,var(--font-m,ui-monospace,monospace));font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B6B6B)}
+.snd__k{font-family:var(--font-mono,var(--font-m,ui-monospace,monospace));font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B6B6B)}
 .snd__t{font-size:15px;font-weight:600;color:var(--fg,#0B0B0B);text-decoration:none}
 .snd__by{font-size:13px;color:var(--accent,#3A241C);font-weight:600;text-decoration:none}
 .snd__t:hover,.snd__by:hover,.snd__t:focus-visible,.snd__by:focus-visible{text-decoration:underline;text-underline-offset:2px}
@@ -331,7 +331,7 @@ html[data-panel="p-proof"] .top__menu summary{color:rgba(245,245,247,.8);border-
 .snd__mini{position:absolute;top:calc(100% + 12px);right:0;z-index:70;display:flex;flex-direction:column;gap:1px;
   width:max-content;max-width:min(230px,calc(100vw - 32px));padding:7px 13px 8px 32px;border-radius:16px 5px 16px 16px;
   background:var(--bg,#fff);color:var(--fg,#0B0B0B);border:1px solid var(--border,var(--hair,#D2D2D7));
-  box-shadow:0 8px 22px rgba(28,20,16,.10);font-size:11.5px;line-height:1.3;letter-spacing:0;text-transform:none;text-align:left;
+  box-shadow:0 8px 22px rgba(28,20,16,.10);font-size:12px;line-height:1.3;letter-spacing:0;text-transform:none;text-align:left;
   pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.9);transform-origin:calc(100% - 14px) -6px;
   transition:opacity .2s ease,transform .38s cubic-bezier(.2,1.5,.4,1),visibility 0s .38s}
 .snd__mini::before{content:"";position:absolute;top:-6px;right:12px;width:10px;height:10px;background:inherit;

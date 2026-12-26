@@ -3,7 +3,7 @@
   Robots & Coffee credibility page. Everything a non-builder may change lives in two anchors:
   the token block between PROJECT SETTINGS and END SETTINGS (:root) and the SETTINGS object right after </style>.
   brand colours            -> --gold, --pink, --cream, --ground (measured off /ai-workshop)
-  fonts                    -> the Google Fonts <link> in <head> plus --font-display / --font-body / --font-mono (keep the two adjacent)
+  fonts                    -> media/fonts/ and the @font-face rows under PROJECT SETTINGS, plus --font-display / --font-body / --font-mono (letters of plain English only: a new sign needs a new font file)
   waitlist link + CTA text -> SETTINGS.content.ctaHref, SETTINGS.content.cta
   social links             -> SETTINGS.content.facebook / instagram / threads
   consultation call        -> SETTINGS.content.bookHref (our booking form, same as /book) and SETTINGS.content.bookCta
@@ -31,10 +31,10 @@
 <meta property="og:url" content="https://ayalavirtualassistance.site/robots-and-coffee/">
 <meta name="theme-color" content="#120C08">
 <link rel="icon" type="image/png" href="media/rc-icon.png">
-<link rel="preload" as="image" href="media/robot-still.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,650&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="media/fonts/space-grotesk.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="media/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" as="image" href="media/pour-m/f001.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/pour/f001.webp" media="(min-width:761px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* PROJECT SETTINGS */
@@ -73,6 +73,9 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 /* END SETTINGS */
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(media/fonts/space-grotesk.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600 700;font-display:swap;src:url(media/fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 700;font-display:swap;src:url(media/fonts/jetbrains-mono.woff2) format('woff2')}
 *{box-sizing:border-box}
 html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--text-md)/1.7 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -120,7 +123,7 @@ body.locked{overflow:hidden}
 .mark img{height:44px;width:auto}
 .mark span{display:flex;flex-direction:column;line-height:1.1}
 .mark b{font:650 22px/1.1 var(--font-serif);font-style:italic;letter-spacing:-.01em}
-.mark small{font:500 10px/1 var(--font-mono);letter-spacing:.28em;text-transform:uppercase;color:var(--dim-2);margin-top:4px}
+.mark small{font:500 12px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim-2);margin-top:4px}
 .nav-links{display:flex;align-items:center;gap:var(--space-3)}
 .nav-links a.t{font:500 var(--text-sm)/1 var(--font-body);color:var(--dim);text-decoration:none;padding:12px 4px}
 .nav-links a.t:hover{color:var(--cream)}
@@ -134,7 +137,7 @@ body.locked{overflow:hidden}
 
 /* hero (W-41 numbers, fitted inside one pinned screen) */
 .hero-scene{height:330vh}
-.hero-scene canvas{background-image:url(media/robot-still.webp)}
+html:not(.js) .hero-scene canvas{background-image:url(media/robot-still.webp)}   /* with scripts on, frame 1 is drawn at once */
 .hero-scrim{position:absolute;inset:0;background:radial-gradient(70% 62% at 50% 52%,rgba(18,12,8,.86) 0%,rgba(18,12,8,.62) 55%,rgba(18,12,8,.25) 100%);pointer-events:none}
 .hero{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:96px var(--space-3) var(--space-6);will-change:opacity,transform}
 .hero-in{display:grid;justify-items:center;max-width:1000px}
@@ -149,7 +152,7 @@ body.locked{overflow:hidden}
 .hero-note{font:500 var(--text-sm)/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:var(--space-2)}
 .cap{position:absolute;left:50%;bottom:9vh;transform:translate(-50%,24px);opacity:0;padding:18px 34px;white-space:nowrap;font:700 clamp(28px,4.4vw,64px)/1.1 var(--font-display);letter-spacing:-.03em;will-change:opacity,transform}
 .cap em{font-family:var(--font-serif);font-weight:650;color:var(--gold)}
-.hint{position:absolute;right:max(var(--space-4),(100vw - var(--container-max))/2);bottom:28px;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 10px/1 var(--font-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--dim-2)}
+.hint{position:absolute;right:max(var(--space-4),(100vw - var(--container-max))/2);bottom:28px;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 12px/1 var(--font-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--dim-2)}
 .hint i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent)}
 @media (max-height:780px) and (min-width:761px){.hero{padding-top:84px}.hero-logo{margin-bottom:var(--space-2)}.hero h1{margin-top:var(--space-3)}.hero-sub{margin-top:var(--space-3)}.hero-cta{margin-top:var(--space-4)}.btn.big{min-height:60px;padding:18px 40px}}
 
@@ -225,7 +228,7 @@ body.locked{overflow:hidden}
 .rv-top b{display:block;font:700 var(--text-md)/1.2 var(--font-body)}
 .rv-top small{display:block;font-size:var(--text-sm);color:var(--card-muted)}
 .rv-card p{font-size:var(--text-md);line-height:1.6}
-.rv-card footer{font:700 11px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--card-kick)}
+.rv-card footer{font:700 12px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--card-kick)}
 
 /* founders */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
@@ -250,7 +253,7 @@ body.locked{overflow:hidden}
 .room-grid figure{margin:0;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--line);position:relative;background:var(--panel)}
 .room-grid figure:first-child{grid-row:span 2}
 .room-grid img{width:100%;height:100%;object-fit:cover;min-height:200px}
-.room-grid figcaption{position:absolute;left:12px;bottom:12px;font:700 11px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;border-radius:var(--radius-pill);background:var(--plate);color:var(--cream)}
+.room-grid figcaption{position:absolute;left:12px;bottom:12px;font:700 12px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;border-radius:var(--radius-pill);background:var(--plate);color:var(--cream)}
 .brands{margin-top:var(--space-8);border-block:1px solid var(--line);padding-block:var(--space-5);overflow:hidden}
 .brands .l{text-align:center;font:700 var(--text-xs)/1.5 var(--font-mono);letter-spacing:.24em;text-transform:uppercase;color:var(--dim-2);margin-bottom:var(--space-3)}
 .brand-row{display:flex;gap:var(--space-6);width:max-content;white-space:nowrap;font:600 clamp(26px,3.2vw,48px)/1.2 var(--font-display);letter-spacing:-.02em;color:var(--cream);will-change:transform}
@@ -341,7 +344,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   .reel-tag{display:none}
   .hero{padding:80px 18px 56px}
   .hero-logo{width:86px;margin-bottom:var(--space-3)}
-  .pill{font-size:9.5px;letter-spacing:.14em;padding:7px 14px;line-height:1.5;white-space:normal}
+  .pill{font-size:12px;letter-spacing:.06em;padding:7px 14px;line-height:1.5;white-space:normal}
   .hero h1{font-size:clamp(30px,8.4vw,40px);max-width:15ch;margin-top:var(--space-3)}
   .hero-lead{font-size:19px;margin-top:var(--space-2)}
   .hero-sub{font-size:var(--text-base);max-width:42ch;margin-top:var(--space-3)}
@@ -360,6 +363,9 @@ html:not(.js) .rv{opacity:1;transform:none}
   .card{position:relative;top:auto;padding:var(--space-4);gap:var(--space-3)}
   .card .n{font-size:44px}
   .rv-card{width:82vw}
+  /* a phone row is taller than the scroll it gets, so its cards slid past unread: the reader swipes them instead */
+  .row{width:auto;overflow-x:auto;align-items:flex-start;padding-inline:18px;overscroll-behavior-x:contain;scrollbar-width:none;will-change:auto}
+  .row::-webkit-scrollbar{display:none}
   .room-grid{grid-template-columns:1fr}
   .room-grid figure:first-child{grid-column:auto}
   .offer-body{padding:var(--space-4)}
@@ -397,7 +403,7 @@ document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll(
 </head>
 <body>
 <div class="loader" id="loader" role="status" aria-label="Loading Robots and Coffee">
-  <video class="loader-vid" id="loader-vid" src="media/rc-pour-loader.mp4" poster="media/rc-pour-loader-poster.webp" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  <video class="loader-vid" id="loader-vid" src="media/rc-pour-loader.mp4" poster="media/rc-pour-loader-poster.webp" muted playsinline loop preload="metadata" aria-hidden="true"></video>
   <div class="loader-bar" aria-hidden="true"><i id="loader-bar"></i></div>
   <p class="loader-pct">Brewing <b id="loader-pct">0</b>%</p>
 </div>
@@ -428,8 +434,8 @@ document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll(
     <div class="hero-scrim" id="hero-scrim"></div>
     <header class="hero" id="hero" data-hero-exempt="W-41 hero-center: centred copy on frame 0 of a pinned scroll-scrub; the stage is one screen and the copy lifts away before the frames move">
       <div class="hero-in">
-        <img class="hero-logo" src="media/rc-lockup.webp" alt="Robots and Coffee" width="480" height="645">
-        <span class="pill"><span class="dot" aria-hidden="true"></span>Live AI workshops · Novel Hotel BGC · Manila</span>
+        <img class="hero-logo" src="media/rc-lockup-s.webp" alt="Robots and Coffee" width="480" height="645" fetchpriority="high">
+        <span class="pill"><span class="dot" aria-hidden="true"></span><span>Live AI workshops · <span style="white-space:nowrap">Novel Hotel BGC · Manila</span></span></span>
         <h1>Nobody takes notes here. <span class="serif">Everybody builds.</span></h1>
         <p class="hero-lead">Two days. One room. Your real business.</p>
         <p class="hero-sub">Gwen Ayala and Jamz Jamorol run hands-on AI workshops in Manila. You build on your own business, in the room, until it runs.</p>
@@ -690,7 +696,8 @@ document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll(
 <script>
 (() => {
   const root = document.documentElement;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches || SETTINGS.behavior.animations === false;
+  let calm = false; try { calm = localStorage.getItem('avas-calm') === 'calm'; } catch (_) {}   // the site's CALM switch counts here too
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches || SETTINGS.behavior.animations === false || calm;
   if (rm) root.classList.add('still');
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -701,7 +708,14 @@ document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll(
   const GROUND = getComputedStyle(root).getPropertyValue('--ground').trim();
   const GROUND0 = /^#[0-9a-f]{6}$/i.test(GROUND) ? GROUND + '00' : 'transparent';
 
+  /* a phone folds its address bar away in the middle of a scroll and calls that a resize: a new width
+     counts at once, a new height only after the page has been still for a moment */
+  const onResize = fn => { let w = innerWidth, t; addEventListener('resize', () => { clearTimeout(t); if (innerWidth !== w) { w = innerWidth; fn(); return; } const later = () => { t = setTimeout(() => (performance.now() - moved < 250 ? later() : fn()), 260); }; later(); }); };
+  let moved = -1e4; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+
   /* ---------- frame sequences on canvas ---------- */
+  /* phones get their own sets: every second frame, 960 px wide, a quarter of the bytes. Picked once, at load */
+  const small = phone() || !!(navigator.connection && navigator.connection.saveData);
   function Seq(canvas, dir, count, focus) {
     const imgs = new Array(count), ctx = canvas.getContext('2d');
     let cur = -1, want = 0, w = 0, h = 0;
@@ -744,51 +758,61 @@ document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll(
       return Promise.all(order.map(i => imgs[i] ? imgs[i].p : (imgs[i] = (() => {
         const el = new Image(); el.decoding = 'async';
         const rec = { el, done: false };
-        rec.p = new Promise(r => { el.onload = () => { rec.done = true; onOne && onOne(); if (Math.abs(i - Math.round(want * (count - 1))) < 3) { cur = -1; draw(want); } r(); }; el.onerror = r; });
+        rec.p = new Promise(r => { el.onload = () => (el.decode ? el.decode().catch(() => {}) : Promise.resolve()).then(() => { rec.done = true; onOne && onOne(); if (Math.abs(i - Math.round(want * (count - 1))) < 5) { cur = -1; draw(want); } r(); }); el.onerror = r; });   // unpacked before it counts as ready, so drawing it never stalls a scroll
         el.src = src(i); return rec;
       })()).p));
     }
-    addEventListener('resize', size);
+    onResize(size);
     return { size, draw, load, count };
   }
   const every = (n, step, off = 0) => { const a = []; for (let i = off; i < n; i += step) a.push(i); if (a[a.length - 1] !== n - 1) a.push(n - 1); return a; };
   const rest = (n, have) => { const s = new Set(have); return [...Array(n).keys()].filter(i => !s.has(i)); };
 
-  const pour = Seq($('#cv-pour'), 'pour', 96, p => phone() ? 0.56 - 0.08 * p : 0.5);
-  const army = Seq($('#cv-army'), 'army', 77, () => phone() ? 0.5 : 0.62);
+  const pour = small ? Seq($('#cv-pour'), 'pour-m', 48, p => phone() ? 0.56 - 0.08 * p : 0.5) : Seq($('#cv-pour'), 'pour', 96, p => phone() ? 0.56 - 0.08 * p : 0.5);
+  const army = small ? Seq($('#cv-army'), 'army-m', 39, () => phone() ? 0.5 : 0.62) : Seq($('#cv-army'), 'army', 77, () => phone() ? 0.5 : 0.62);
   pour.size(); army.size();
 
-  /* ---------- preloader: the logo pours while the first frames land ---------- */
+  /* ---------- preloader: the logo pours while the first screen lands ----------
+     It lifts as soon as the first screen is ready (frame 1, the logo, the fonts), never before 0.9 s and
+     never after 2 s from the tap (2026-12-24: it used to wait for a full loop of the film, up to 7 s).
+     The other frames wait for the first scroll, so a visitor who only reads the top never pays for them. */
   const loader = $('#loader'), vid = $('#loader-vid'), bar = $('#loader-bar'), pctEl = $('#loader-pct');
   const seen = (() => { try { return sessionStorage.getItem('rc-seen') === '1'; } catch (e) { return false; } })();
-  const keyFrames = every(96, 4);
-  let got = 0, total = keyFrames.length + 1, loaded = false, t0 = performance.now();
+  const N = pour.count, keyFrames = every(N, 8), logo = $('.hero-logo');
+  let got = 0, loaded = false; const total = 3, t0 = performance.now();
   const tick = () => { got++; const pc = Math.round(Math.min(1, got / total) * 100); pctEl.textContent = pc; bar.style.transform = `scaleX(${pc / 100})`; };
-  const firstBatch = Promise.all([pour.load(keyFrames, tick), (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick)]);
+  Promise.all([
+    pour.load([0], tick),
+    (logo.complete ? Promise.resolve() : new Promise(r => { logo.onload = logo.onerror = r; })).then(tick),
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick)
+  ]).then(() => { loaded = true; });
   const useLoader = !rm && SETTINGS.behavior.preloader !== false;
+  /* the pour: a coarse set once the first screen is up, every frame from the first sign of a scroll */
+  const GO = ['scroll', 'wheel', 'touchstart', 'keydown'];
+  let going = false;
+  const goPour = () => { if (going) return; going = true; GO.forEach(t => removeEventListener(t, goPour)); pour.load(keyFrames).then(() => pour.load(every(N, 2))).then(() => pour.load(rest(N, []))); };
+  if (!rm) { GO.forEach(t => addEventListener(t, goPour, { passive: true })); if (scrollY > 40) goPour(); }
   function reveal() {
     if (loader.classList.contains('out')) return;
     try { sessionStorage.setItem('rc-seen', '1'); } catch (e) {}
     loader.classList.add('out'); document.body.classList.remove('locked');
     setTimeout(() => { loader.classList.add('gone'); vid.pause(); }, 1300);
-    pour.load(rest(96, keyFrames));
+    pour.load(keyFrames);
   }
-  if (!useLoader) { loader.classList.add('gone'); pour.load(rest(96, keyFrames)); }
+  if (!useLoader) { loader.classList.add('gone'); if (!rm) pour.load(keyFrames); }
   else {
     document.body.classList.add('locked');
     vid.playbackRate = 1.25; vid.play().catch(() => {});
-    firstBatch.then(() => { loaded = true; });
     const wait = () => {
-      const el = (performance.now() - t0) / 1000;
-      const cycleDone = vid.currentTime >= 4.9 || vid.ended || vid.paused && el > 1.5;
-      if ((loaded && (seen ? el > .6 : cycleDone)) || el > 7) reveal(); else requestAnimationFrame(wait);
+      const now = performance.now();   // counted from the tap, not from this script
+      if ((loaded && now - t0 > (seen ? 300 : 900)) || now > 2000) reveal(); else requestAnimationFrame(wait);
     };
     requestAnimationFrame(wait);
   }
 
   /* ---------- army frames load as the scene approaches ---------- */
   const armyScene = $('.army-scene');
-  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); const k = every(77, 3); army.load(k).then(() => army.load(rest(77, k))); } }, { rootMargin: '150% 0px' }).observe(armyScene);
+  if (!rm) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); const n = army.count; army.load(every(n, small ? 3 : 6)).then(() => army.load(every(n, small ? 1 : 3))).then(() => army.load(rest(n, []))); } }, { rootMargin: '150% 0px' }).observe(armyScene);
 
   /* ---------- reveal on view ---------- */
   const rvio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvio.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -803,7 +827,7 @@ document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll(
   const nav = $('#nav');
 
   if (rm) { /* still layout: last frames, everything visible, no scroll work */
-    pour.load([95]).then(() => pour.draw(1)); army.load([76]).then(() => army.draw(1));
+    pour.load([N - 1]).then(() => pour.draw(1)); army.load([army.count - 1]).then(() => army.draw(1));
     $$('.emp').forEach(e => e.style.opacity = 1);
     addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
     return;
@@ -816,13 +840,13 @@ document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll(
   const reelScene = $('.reel-scene'), reelCard = $('#reel-card');
   const hsScene = $('.hs-scene'), track = $('#hs-track'), hsBg = $('#hs-bg'), hsN = $('#hs-n'), shots = $$('.shot img');
   const armyTitle = $('#army-title'), emps = $$('.emp'), dots = $$('#army-dots i');
-  const revSec = $('#reviews'), rowA = $('#row-a'), rowB = $('#row-b');
+  const rowA = $('#row-a'), rowB = $('#row-b');
   const pars = $$('[data-par]');
   const roomSec = $('#room'), brandRow = $('#brand-row');
   const closeSec = $('#join'), closeBg = $('#close-bg');
 
   function sizeHs() { hsScene.style.height = (track.scrollWidth - innerWidth + innerHeight * 1.6) + 'px'; }
-  sizeHs(); addEventListener('resize', sizeHs);
+  sizeHs(); onResize(sizeHs);
   addEventListener('load', sizeHs);
 
   const capShow = (el, p, a, b) => { const fin = band(p, a, a + .06), fout = 1 - band(p, b - .06, b), o = Math.min(fin, fout); el.style.opacity = o; el.style.transform = `translate(-50%, ${(1 - fin) * 24 - (1 - fout) * 24}px)`; };
@@ -873,10 +897,12 @@ document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll(
       });
 
       /* reviews: rows drift in opposite directions */
-      const vp = view(revSec);
+      /* a row moves only while nearly all of it is on screen: tied to the section, its end cards passed before anyone could see them */
+      const whole = el => { const r = el.getBoundingClientRect(), h = r.height; return clamp((innerHeight - r.bottom + h * .1) / Math.max(160, innerHeight - 64 - h * .8)); };
+      const pa = whole(rowA), pb = whole(rowB);
       const sa = Math.max(0, rowA.scrollWidth - innerWidth + 80), sb = Math.max(0, rowB.scrollWidth - innerWidth + 80);
-      rowA.style.transform = `translate3d(${40 - vp * sa}px,0,0)`;
-      rowB.style.transform = `translate3d(${-sb + vp * sb - 40}px,0,0)`;
+      rowA.style.transform = phone() ? '' : `translate3d(${40 - pa * sa}px,0,0)`;
+      rowB.style.transform = phone() ? '' : `translate3d(${-sb + pb * (sb + 40)}px,0,0)`;
 
       /* founders: portraits drift inside their frames */
       pars.forEach(im => { const v = view(im.closest('.fd,.offer')); im.style.transform = `translateY(${(v - .5) * -9}%)`; });

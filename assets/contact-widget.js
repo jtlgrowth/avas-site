@@ -83,11 +83,15 @@
       else if (!a && w.classList.contains('cw-away')) w.classList.remove('cw-away');
     }, 400);
     var teased = false; try { teased = !!sessionStorage.getItem('cw-teased'); } catch (e) {}
-    if (!teased) setTimeout(function () {
+    // on a phone the greeting has nowhere to sit but on top of the text, so there the button stands alone (2026-12-24)
+    if (!teased && !matchMedia('(max-width:600px)').matches) setTimeout(function () {
       if (w.classList.contains('cw-open') || away()) return;
       tease.classList.add('cw-on');
       try { sessionStorage.setItem('cw-teased', '1'); } catch (e) {}
       setTimeout(function () { tease.classList.remove('cw-on'); }, 9000);
+      // it leaves as soon as the visitor reads on, so it never rides over the page (2026-12-24)
+      var y0 = window.scrollY;
+      window.addEventListener('scroll', function off() { if (Math.abs(window.scrollY - y0) < 120) return; tease.classList.remove('cw-on'); window.removeEventListener('scroll', off); }, { passive: true });
     }, 1200);
   }
   function whenIntroDone(fn) {
