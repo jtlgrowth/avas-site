@@ -235,7 +235,10 @@ html.has-cur input,html.has-cur textarea{cursor:text}
 .jtl-badge:hover,.jtl-badge:focus-visible{max-width:260px}
 .jtl-badge:hover span,.jtl-badge:focus-visible span{opacity:1}
 html.foot-on .jtl-badge{opacity:0;pointer-events:none;visibility:hidden}
-.foot{position:relative;z-index:2;padding:40px var(--pad) 36px;border-top:1px solid var(--border);
+/* and the floating "Find your specialist" pill: it sat on top of the footer's own links (jb-476) */
+html.foot-on .pqp-pill{opacity:0;pointer-events:none;visibility:hidden}
+/* bottom 96 px: the floating buttons reach 82 px up, and the last footer row must stay clickable (jb-476) */
+.foot{position:relative;z-index:2;padding:40px var(--pad) 96px;border-top:1px solid var(--border);
   display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font-size:13px;color:var(--muted);background:var(--bg)}
 .foot a:hover{color:var(--espresso)}
 .foot__sp{flex:1}
@@ -828,6 +831,9 @@ main{position:relative;z-index:1}
     <svg viewBox="250 600 1400 800" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg>
     <span><small>Powered by</small> <b>JTL Growth</b></span>
   </a>
+  <a href="https://www.facebook.com/profile.php?id=61585924568133" target="_blank" rel="me noopener">Facebook</a>
+  <a href="https://www.instagram.com/ayalavirtualassistance/" target="_blank" rel="me noopener">Instagram</a>
+  <a href="https://m.me/61585924568133" target="_blank" rel="me noopener">Messenger</a>
 </footer>
 <a class="jtl-badge" href="https://jtlgrowth.com" data-set-href="jtl_url" target="_blank" rel="noopener" aria-label="Powered by JTL Growth" data-cursor="jtl">
   <svg viewBox="250 600 1400 800" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>Powered by JTL Growth</span>
